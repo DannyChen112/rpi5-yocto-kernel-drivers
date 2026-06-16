@@ -1,0 +1,8 @@
+[Unit]
+Description=Auto WiFi Connection
+After=network.target
+[Service]
+ExecStart=/usr/sbin/wpa_supplicant -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant-wlan0.conf -D nl80211 -C /run/wpa_supplicant
+ExecStartPost=/sbin/udhcpc -i wlan0 -t 10 -T 3 -b
+[Install]
+WantedBy=multi-user.target
