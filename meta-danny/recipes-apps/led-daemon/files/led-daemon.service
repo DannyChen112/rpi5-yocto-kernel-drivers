@@ -1,0 +1,10 @@
+[Unit]
+Description=LED control daemon
+After=dev-led.device
+
+[Service]
+ExecStart=/usr/bin/led_daemon
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

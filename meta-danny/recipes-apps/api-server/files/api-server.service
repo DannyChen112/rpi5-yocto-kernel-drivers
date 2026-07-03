@@ -1,0 +1,10 @@
+[Unit]
+Description=LED API server
+After=led-daemon.service
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/bin/api_server.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
