@@ -9,10 +9,10 @@
 #define MOTOR_CMD_SET_SPEED  _IOW(MOTOR_MAGIC, 4, int)
 
 struct encoder_status {
-    long long tick_count;     // 原始累計 tick,含正負號
-    int deg_per_sec;                  // 週期取樣算出的轉速
-    int angle_deg;            // 絕對角度 0~359
-    int cumulative_deg;       // 累計角度,不 wrap
+    long long tick_count;     // raw accumulated ticks (signed)
+    int deg_per_sec;                  // speed from periodic sampling
+    int angle_deg;            // absolute angle, 0-359
+    int cumulative_deg;       // cumulative angle (no wrap-around)
 };
 
 #define MOTOR_CMD_GET_ENCODER  _IOR(MOTOR_MAGIC, 5, struct encoder_status)

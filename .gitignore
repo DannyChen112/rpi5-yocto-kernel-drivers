@@ -1,13 +1,13 @@
-# Yocto 核心與第三方 layer（用 scripts/setup-layers.sh 重建，不內嵌進 repo）
+# Yocto core and third-party layers (recreated by scripts/setup-layers.sh, not vendored)
 /poky/
 /meta-raspberrypi/
 /meta-openembedded/
 /meta-lts-mixins/
 
-# build 目錄全部產物與快取
+# Build output and caches
 /build/
 
-# 編譯產物（可從原始碼重新編譯）
+# Compiled artifacts (rebuildable from source)
 *.o
 *.ko
 *.ko.xz
@@ -18,10 +18,9 @@ led_blink
 led_test
 calculator
 
-# 含真實密碼，不可上傳
+# Contains real credentials, never commit
 meta-danny/recipes-wifi/danny-wifi/files/wpa_supplicant.conf
 
-# 系統雜項
+# Misc
 .DS_Store
 *.swp
-.claude/settings.local.json

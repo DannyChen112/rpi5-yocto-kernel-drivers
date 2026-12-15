@@ -18,16 +18,16 @@ static long led_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 {
     switch (cmd) {
     case LED_ACT_ON:
-        led_trigger_event(&act_trigger_obj, LED_OFF);   /* active-low: 0 = 亮 */
+        led_trigger_event(&act_trigger_obj, LED_OFF);   /* active-low: 0 = on */
         return 0;
     case LED_ACT_OFF:
-        led_trigger_event(&act_trigger_obj, LED_FULL);  /* active-low: 1 = 暗 */
+        led_trigger_event(&act_trigger_obj, LED_FULL);  /* active-low: 1 = off */
         return 0;
     case LED_PWR_ON:
-        led_trigger_event(&pwr_trigger_obj, LED_FULL);   /* active-high: 1 = 亮 */
+        led_trigger_event(&pwr_trigger_obj, LED_FULL);   /* active-high: 1 = on */
         return 0;
     case LED_PWR_OFF:
-        led_trigger_event(&pwr_trigger_obj, LED_OFF);   /* active-high: 0 = 暗 */
+        led_trigger_event(&pwr_trigger_obj, LED_OFF);   /* active-high: 0 = off */
         return 0;
     default:
         return -ENOTTY;

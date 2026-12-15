@@ -23,7 +23,7 @@ static void write_reg(unsigned char reg, unsigned char val) {
     write(fd, buf, 2);
 }
 
-/* 讀某個暫存器開始的連續 2 bytes，組成有號 16-bit 值 */
+/* Read 2 consecutive bytes starting at a register and combine them into a signed 16-bit value */
 static short read_word(unsigned char reg) {
     unsigned char buf[2];
     write(fd, &reg, 1);
@@ -43,7 +43,7 @@ int main() {
     read(fd, &val, 1);
     printf("WHO_AM_I = 0x%02x\n", val);
 
-    write_reg(PWR_MGMT_1, 0);   /* 喚醒感測器，關掉 sleep mode */
+    write_reg(PWR_MGMT_1, 0);   /* wake the sensor up (clear sleep mode) */
 
     signal(SIGINT, handle_sigint);
 
@@ -59,10 +59,10 @@ int main() {
                ax / 16384.0, ay / 16384.0, az / 16384.0,
                gx / 131.0, gy / 131.0, gz / 131.0);
 
-        usleep(200000);   /* 每 200ms 讀一次 */
+        usleep(200000);   /* sample every 200 ms */
     }
 
-    printf("\n收到 Ctrl+C，結束\n");
+    printf("\nCtrl+C received, exiting\n");
     close(fd);
     return 0;
 }

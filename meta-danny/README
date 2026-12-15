@@ -1,41 +1,23 @@
-This README file contains information on the contents of the meta-danny layer.
+meta-danny
+==========
 
-Please see the corresponding sections below for details.
+Custom Yocto layer for the Raspberry Pi 5 (scarthgap). It contains the LED and motor
+kernel drivers, the userspace daemons and REST API, the device tree overlay, the
+U-Boot configuration and the Wi-Fi bring-up service.
+
+See the top-level README.md for the architecture and build instructions.
 
 Dependencies
 ============
 
-  URI: <first dependency>
-  branch: <branch name>
+  poky               (scarthgap)
+  meta-raspberrypi   (scarthgap)
+  meta-openembedded  (scarthgap): meta-oe, meta-python
+  meta-lts-mixins    (scarthgap/u-boot)
 
-  URI: <second dependency>
-  branch: <branch name>
+Adding the layer to a build
+===========================
 
-  .
-  .
-  .
+  bitbake-layers add-layer meta-danny
 
-Patches
-=======
-
-Please submit any patches against the meta-danny layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
-
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
-
-Table of Contents
-=================
-
-  I. Adding the meta-danny layer to your build
- II. Misc
-
-
-I. Adding the meta-danny layer to your build
-=================================================
-
-Run 'bitbake-layers add-layer meta-danny'
-
-II. Misc
-========
-
---- replace with specific information about the meta-danny layer ---
+or run scripts/setup-layers.sh from the top-level directory, which does this for you.
